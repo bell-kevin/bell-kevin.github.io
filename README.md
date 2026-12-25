@@ -12,7 +12,7 @@ to provide the best service possible. I have professional working proficiency in
 
 (801) 948-8881
 
-bellKevin@pm.me
+kevinbell.dev
 
 Davis County, Utah, United States of America
 
