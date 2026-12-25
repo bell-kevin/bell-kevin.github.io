@@ -4,13 +4,9 @@
 
 <img src="https://raw.githubusercontent.com/bell-kevin/Kevin-Bell/main/kevinBell.png" alt="Kevin" class="inline"/>
 
-Computer Science student at Weber State University in Ogden, Utah. Recent graduate (April 2023) in Software Development from Davis Technical College in Kaysville, Utah. My skills include Java, SQL, and being 
-performance-driven and results-driven to get things done. Creative thinker with great time-management who pays 
-attention to detail. Recognized for being an innovative coder with strong communication skills and the ability to 
-work well with others, including customers and coworkers. Dedicated to staying up to date with technology in order 
-to provide the best service possible. I have professional working proficiency in Spanish.
+Computer Scientist at the United States Department of Defense. I have a master's and a bachelor's degree in Computer Science and a certificate in Computational Data Science and Machine Learning, all from Weber State University in Ogden, Utah.
 
-(801) 948-8881
+I work with Go, TypeScript, Python, C, JavaScript and SQL. I care about free/libre open-source software and building useful things. I speak professional Spanish and elementary German.
 
 kevinbell.dev
 
