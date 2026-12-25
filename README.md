@@ -14,6 +14,8 @@ to provide the best service possible. I have professional working proficiency in
 
 kevinbell.dev
 
+https://bell-kevin.github.io/Kevin-Bell/
+
 Davis County, Utah, United States of America
 
 <a href="https://linkedin.com/in/kev-bell" target="_blank">linkedin.com/in/kev-bell</a>
