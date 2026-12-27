@@ -6,15 +6,13 @@
 
 I have a master's and a bachelor's degree in Computer Science and a certificate in Computational Data Science and Machine Learning, all from Weber State University in Ogden, Utah.
 
-I work with Go, TypeScript, Python, C, JavaScript and SQL. I care about free/libre open-source software and building useful things. I speak professional Spanish and elementary German.
+I care about free/libre open-source software and building useful things. I speak professional Spanish and elementary German.
 
 https://bell-kevin.github.io/
 
 Davis County, Utah, United States of America
 
 <a href="https://github.com/BELL-KEVIN" target="_blank">github.com/BELL-KEVIN</a>
-
-<a href="https://bellKevin.wordpress.com" target="_blank">bellKevin.wordpress.com</a>
 
 <a href="https://codeberg.org/kevinBell" target="_blank">codeBerg.org/kevinBell</a>
 

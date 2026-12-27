@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin Bell | Computer science and open-source software</title>
+<meta name="description" content="Kevin Bell holds an M.S. and a B.S. in Computer Science from Weber State University and cares about free/libre open-source software, AI, and building useful things.">
+<link rel="canonical" href="https://bell-kevin.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kevin Bell">
+<meta property="og:url" content="https://bell-kevin.github.io/">
+<meta property="og:title" content="Kevin Bell">
+<meta property="og:description" content="Computer science, data, and free/libre open-source software.">
+<meta property="og:image" content="https://bell-kevin.github.io/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kevin Bell. Computer science, data, and free/libre open-source software.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10262c">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: 'Schibsted Grotesk';
+    src: url('schibsted-grotesk.woff2') format('woff2');
+    font-weight: 400 900;
+    font-display: swap;
+  }
+
+  :root {
+    color-scheme: light;
+    --page: #ffffff;
+    --ink: #10262c;
+    --soft: #4b6067;
+    --rule: #d6e1e1;
+    --link: #17626a;
+
+    /* The dark green parts look the same in both themes. */
+    --deep: #10262c;
+    --cream: #f7efdc;
+    --mist: #b4c9c8;
+    --edge: #35525a;
+
+    --side: clamp(1.25rem, 5vw, 4rem);
+    --wide: 72rem;
+  }
+
+  /* Dark, picked with the switch or by the device. */
+  :root:has(#theme-dark:checked) {
+    color-scheme: dark;
+    --page: #0a181d; --ink: #edf4f1; --soft: #a6bbbd; --rule: #21383f; --link: #9fd2c4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(#theme-light:checked)) {
+      color-scheme: dark;
+      --page: #0a181d; --ink: #edf4f1; --soft: #a6bbbd; --rule: #21383f; --link: #9fd2c4;
+    }
+  }
+
+  *, ::before, ::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @supports (-webkit-touch-callout: none) { html { -webkit-text-size-adjust: 100%; } }  /* iPhone held sideways */
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 400 1.0625rem/1.55 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+  .hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  .keep { white-space: nowrap; }
+  .skip {
+    position: absolute; z-index: 9; top: .75rem; left: var(--side);
+    padding: .6rem 1rem; border-radius: .5rem;
+    background: var(--cream); color: var(--deep); font-weight: 600;
+  }
+  .skip:not(:focus) { clip-path: inset(50%); pointer-events: none; }
+  .wrap { width: 100%; max-width: calc(var(--wide) + 2 * var(--side)); margin-inline: auto; padding-inline: var(--side); }
+
+  /* ---- Opening ---- */
+  .opening {
+    --band: 9rem;                 /* height of the band of lines */
+    --photo: clamp(150px, 47vw, 224px);
+    position: relative;
+    overflow: hidden;
+    background: var(--deep);
+    color: var(--cream);
+  }
+  .bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .25rem 1rem; padding-block: .75rem;
+  }
+  nav ul { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 3vw, 2rem); }
+  nav a {
+    display: inline-block; padding-block: .6rem;
+    font-size: .9375rem; font-weight: 500; text-decoration: none; color: var(--mist);
+  }
+  nav a:hover { color: var(--cream); text-decoration: underline; text-underline-offset: .4em; }
+
+  .theme { display: flex; margin: 0; padding: 0; border: 0; }
+  .theme label { position: relative; display: grid; place-items: center; width: 2.25rem; height: 2.5rem; cursor: pointer; color: var(--mist); }
+  .theme input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .theme svg { width: 1.125rem; height: 1.125rem; pointer-events: none; }
+  .theme label::before { content: ''; position: absolute; inset: .125rem 0; border-radius: .5rem; }
+  .theme label:hover { color: var(--cream); }
+  .theme label:has(:checked) { color: var(--cream); }
+  .theme label:has(:checked)::before { background: #ffffff1c; }
+  .theme label:has(:focus-visible)::before { outline: 3px solid var(--cream); outline-offset: 1px; }
+
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .words { position: relative; z-index: 1; grid-column: 1 / -1; padding-block: clamp(2rem, 6vw, 4.5rem) 1.75rem; }
+  h1 {
+    font-size: clamp(3.5rem, 2.2rem + 6vw, 7rem);
+    font-weight: 800; line-height: .95; letter-spacing: -.04em;
+  }
+  .lead {
+    max-width: 27ch; margin-top: 1.25rem;
+    font-size: clamp(1.25rem, 1.1rem + .8vw, 1.75rem); font-weight: 500; line-height: 1.3; letter-spacing: -.01em;
+    text-wrap: balance;
+  }
+  .facts { margin-top: .9rem; color: var(--mist); }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .button {
+    display: inline-flex; align-items: center; min-height: 3rem; padding: .5rem 1.35rem;
+    border: 1.5px solid var(--cream); border-radius: .5rem;
+    font-weight: 650; text-decoration: none; transition: background-color .15s, color .15s;
+  }
+  .button.main { background: var(--cream); color: var(--deep); }
+  .button.main:hover { background: #fff; border-color: #fff; }
+  .button:not(.main):hover { background: #ffffff1c; }
+
+  /* Sixteen lines go through a merge sort on their way to the right. */
+  .flow { position: relative; align-self: center; height: var(--band); margin-right: 1.25rem; }
+  .flow svg { position: absolute; right: 0; top: 0; height: 100%; width: auto; overflow: visible; fill: none; }
+  .flow use { stroke-width: 4.6; }
+  .flow .gap { stroke: var(--deep); stroke-width: 10; }
+  .opening::after {                /* draws the lines once, from left to right */
+    content: ''; position: absolute; inset: auto 0 0; height: calc(var(--photo) * 1.25);
+    background: linear-gradient(to right, transparent, var(--deep) 12rem);
+    transform: translateX(100%); pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .opening::after { animation: draw 1.8s .15s cubic-bezier(.45, .05, .35, 1) backwards; }
+    @keyframes draw { from { transform: translateX(-12rem); } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  .photo { position: relative; z-index: 1; width: var(--photo); aspect-ratio: 4 / 5; }
+  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: .5rem .5rem 0 0; background: #5b5f66; }
+
+  /* ---- Education ---- */
+  .part { padding-block: clamp(3rem, 7vw, 5.5rem); }
+  h2 { font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); font-weight: 750; line-height: 1.1; letter-spacing: -.025em; }
+  .part h2 + p { margin-top: .5rem; color: var(--soft); }
+  .rows { margin-top: 1.5rem; border-top: 1px solid var(--rule); }
+  .rows > * { padding-block: 1.1rem; border-bottom: 1px solid var(--rule); }
+  .degrees li { font-size: clamp(1.1875rem, 1.1rem + .4vw, 1.4375rem); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+  .degrees span { display: block; font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--soft); }
+  .speaks { margin-top: 1.5rem; font-size: 1.125rem; }
+
+  /* ---- Contact ---- */
+  .contact { background: var(--deep); color: var(--cream); padding-block: clamp(3rem, 7vw, 5.5rem) 2.5rem; }
+  .contact p { max-width: 38ch; margin-top: .75rem; color: var(--mist); font-size: 1.125rem; }
+  .mail {
+    display: inline-block; margin-top: 1.5rem; padding-block: .35rem;
+    font-size: clamp(1.5rem, 1rem + 2.6vw, 3rem); font-weight: 750; line-height: 1.15; letter-spacing: -.03em;
+    text-decoration-thickness: .06em; text-underline-offset: .18em; text-decoration-color: #8cc3b4;
+    overflow-wrap: anywhere;
+  }
+  .mail:hover, .profiles a:hover strong { text-decoration: underline; text-decoration-color: var(--cream); }
+  .profiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0 1.5rem; margin-top: 2.5rem; }
+  .profiles a { display: block; padding-block: .9rem; border-top: 1px solid var(--edge); text-decoration: none; color: var(--mist); overflow-wrap: anywhere; }
+  .profiles strong { display: block; color: var(--cream); font-size: 1.125rem; font-weight: 650; text-underline-offset: .25em; }
+  footer { margin-top: -1px; padding-bottom: 2rem; background: var(--deep); font-size: .9375rem; color: var(--mist); }
+
+  @media (min-width: 50rem) {
+    .opening { --band: 13.5rem; --photo: clamp(280px, 31vw, 400px); }
+    .words { grid-column: 1; padding-block: clamp(2rem, 4vw, 3.5rem) 2.5rem; }
+    .photo { grid-column: 2; grid-row: 1 / 3; align-self: end; }
+    .flow { margin: 0 2rem 2.75rem 0; }
+    .part .wrap { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1.75rem 2rem; }
+    .rows { margin-top: .35rem; }
+    .speaks { grid-column: 2; margin-top: -.25rem; }
+  }
+  @media print {
+    .bar, .actions, .flow, .opening::after { display: none; }
+    .opening, .contact { background: none; color: #000; --cream: #000; --mist: #333; }
+    .part, .contact { padding-block: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+
+<header class="opening">
+  <div class="wrap bar">
+    <nav aria-label="On this page">
+      <ul>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <fieldset class="theme">
+      <legend class="hidden">Color theme</legend>
+      <label title="Match my device">
+        <input type="radio" name="theme" id="theme-auto" value="auto" checked>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+        <span class="hidden">Match my device</span>
+      </label>
+      <label title="Light">
+        <input type="radio" name="theme" id="theme-light" value="light">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="hidden">Light</span>
+      </label>
+      <label title="Dark">
+        <input type="radio" name="theme" id="theme-dark" value="dark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <span class="hidden">Dark</span>
+      </label>
+    </fieldset>
+    <script>
+      // The switch works without scripts. This only remembers the pick for the next visit.
+      {
+        const key = 'kevinbell-theme', theme = document.querySelector('.theme');
+        const show = (name) => { (document.getElementById('theme-' + name) || document.getElementById('theme-auto')).checked = true; };
+        try { show(localStorage.getItem(key)); } catch {}
+        theme.addEventListener('change', (event) => { try { localStorage.setItem(key, event.target.value); } catch {} });
+        addEventListener('storage', (event) => { if (event.key === key) show(event.newValue); });
+      }
+    </script>
+  </div>
+  <div class="wrap intro">
+    <div class="words">
+      <h1>Kevin Bell</h1>
+      <p class="lead">I care about free/libre <span class="keep">open-source</span> software, AI, and building useful things.</p>
+      <p class="facts">M.S. in Computer Science, Weber State University. Based in Utah.</p>
+      <div class="actions">
+        <a class="button main" href="mailto:kevinBell@Linux.com">Email me</a>
+        <a class="button" href="https://github.com/bell-kevin">GitHub</a>
+      </div>
+    </div>
+    <div class="flow" aria-hidden="true">
+      <svg viewBox="-300 -5 300 310">
+        <defs>
+          <path id="line15" d="M-4000 60H-620C-506 60 -514 140 -400 140H-340C-179 140 -191 300 -30 300H4000"/>
+          <path id="line14" d="M-4000 180H-870C-771 180 -779 220 -680 220H-620C-506 220 -514 300 -400 300H-340C-179 300 -191 280 -30 280H4000"/>
+          <path id="line13" d="M-4000 40H-620C-506 40 -514 120 -400 120H-340C-179 120 -191 260 -30 260H4000"/>
+          <path id="line12" d="M-4000 280H-1160C-1040 280 -1050 300 -930 300H-620C-506 300 -514 280 -400 280H-340C-179 280 -191 240 -30 240H4000"/>
+          <path id="line11" d="M-4000 160H-870C-771 160 -779 200 -680 200H-620C-506 200 -514 260 -400 260H-340C-179 260 -191 220 -30 220H4000"/>
+          <path id="line10" d="M-4000 100H-870C-771 100 -779 140 -680 140H-620C-506 140 -514 100 -400 100H-340C-179 100 -191 200 -30 200H4000"/>
+          <path id="line9" d="M-4000 80H-870C-771 80 -779 120 -680 120H-620C-506 120 -514 80 -400 80H-340C-179 80 -191 180 -30 180H4000"/>
+          <path id="line8" d="M-4000 240H-1160C-1040 240 -1050 260 -930 260H-870C-771 260 -779 280 -680 280H-620C-506 280 -514 240 -400 240H-340C-179 240 -191 160 -30 160H4000"/>
+          <path id="line7" d="M-4000 260H-1160C-1040 260 -1050 240 -930 240H-870C-771 240 -779 260 -680 260H-620C-506 260 -514 220 -400 220H-340C-179 220 -191 140 -30 140H4000"/>
+          <path id="line6" d="M-4000 300H-1160C-1040 300 -1050 280 -930 280H-870C-771 280 -779 240 -680 240H-620C-506 240 -514 200 -400 200H-340C-179 200 -191 120 -30 120H4000"/>
+          <path id="line5" d="M-4000 20H-620C-506 20 -514 60 -400 60H-340C-179 60 -191 100 -30 100H4000"/>
+          <path id="line4" d="M-4000 120H-1160C-1040 120 -1050 140 -930 140H-870C-771 140 -779 100 -680 100H-620C-506 100 -514 40 -400 40H-340C-179 40 -191 80 -30 80H4000"/>
+          <path id="line3" d="M-4000 200H-1160C-1040 200 -1050 220 -930 220H-870C-771 220 -779 180 -680 180H-340C-179 180 -191 60 -30 60H4000"/>
+          <path id="line2" d="M-4000 140H-1160C-1040 140 -1050 120 -930 120H-870C-771 120 -779 80 -680 80H-620C-506 80 -514 20 -400 20H-340C-179 20 -191 40 -30 40H4000"/>
+          <path id="line1" d="M-4000 220H-1160C-1040 220 -1050 200 -930 200H-870C-771 200 -779 160 -680 160H-340C-179 160 -191 20 -30 20H4000"/>
+          <path id="line0" d="M-4000 0H4000"/>
+        </defs>
+        <use href="#line15" class="gap"/><use href="#line15" stroke="#2f8387"/>
+        <use href="#line14" class="gap"/><use href="#line14" stroke="#3b8c8d"/>
+        <use href="#line13" class="gap"/><use href="#line13" stroke="#489493"/>
+        <use href="#line12" class="gap"/><use href="#line12" stroke="#549d99"/>
+        <use href="#line11" class="gap"/><use href="#line11" stroke="#61a59f"/>
+        <use href="#line10" class="gap"/><use href="#line10" stroke="#6daea5"/>
+        <use href="#line9" class="gap"/><use href="#line9" stroke="#79b6ab"/>
+        <use href="#line8" class="gap"/><use href="#line8" stroke="#86bfb1"/>
+        <use href="#line7" class="gap"/><use href="#line7" stroke="#93c6b6"/>
+        <use href="#line6" class="gap"/><use href="#line6" stroke="#a1cbba"/>
+        <use href="#line5" class="gap"/><use href="#line5" stroke="#afd0bd"/>
+        <use href="#line4" class="gap"/><use href="#line4" stroke="#bdd5c1"/>
+        <use href="#line3" class="gap"/><use href="#line3" stroke="#cbdac5"/>
+        <use href="#line2" class="gap"/><use href="#line2" stroke="#d9dfc9"/>
+        <use href="#line1" class="gap"/><use href="#line1" stroke="#e7e4cc"/>
+        <use href="#line0" class="gap"/><use href="#line0" stroke="#f5e9d0"/>
+      </svg>
+    </div>
+    <picture class="photo">
+      <source type="image/avif" srcset="portrait-400.avif 400w, portrait-800.avif 800w" sizes="(min-width: 50rem) clamp(280px, 31vw, 400px), clamp(150px, 47vw, 224px)">
+      <img src="portrait-800.jpg" srcset="portrait-400.jpg 400w, portrait-800.jpg 800w" sizes="(min-width: 50rem) clamp(280px, 31vw, 400px), clamp(150px, 47vw, 224px)" width="800" height="1000" alt="Kevin Bell, smiling, in a navy blazer and a plaid shirt" fetchpriority="high">
+    </picture>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="part" id="education" aria-labelledby="education-title">
+    <div class="wrap">
+      <div>
+        <h2 id="education-title">Education</h2>
+        <p>Weber State University<br>Ogden, Utah</p>
+      </div>
+      <ul class="rows degrees">
+        <li>Master of Science<span>Computer Science</span></li>
+        <li>Bachelor of Science<span>Computer Science</span></li>
+        <li>Certificate<span>Computational Data Science and Machine Learning</span></li>
+      </ul>
+      <p class="speaks">I speak native English, professional Spanish, and elementary German.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>Have an idea, a question, or something interesting to share? I'd like to hear from you.</p>
+      <a class="mail" href="mailto:kevinBell@Linux.com">kevinBell@<wbr>Linux.com</a>
+      <ul class="profiles">
+        <li><a href="https://github.com/bell-kevin"><strong>GitHub</strong>bell-kevin</a></li>
+        <li><a href="https://codeberg.org/kevinBell"><strong>Codeberg</strong>kevinBell</a></li>
+        <li><a rel="me" href="https://mastodon.social/@kevinBell"><strong>Mastodon</strong>@kevinBell</a></li>
+        <li><a href="https://twitter.com/kevin__bell"><strong>X</strong>@kevin__bell</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">&copy; Kevin Bell</div></footer>
+
+</body>
+</html>
