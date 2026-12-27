@@ -144,13 +144,13 @@
   .flow use { stroke-width: 4.6; }
   .flow .gap { stroke: var(--deep); stroke-width: 10; }
   .opening::after {                /* draws the lines once, from left to right */
-    content: ''; position: absolute; inset: auto 0 0; height: calc(var(--photo) * 1.25);
+    content: ''; position: absolute; inset: auto 0 0 -12rem; height: calc(var(--photo) * 1.25);
     background: linear-gradient(to right, transparent, var(--deep) 12rem);
     transform: translateX(100%); pointer-events: none;
   }
   @media (prefers-reduced-motion: no-preference) {
     .opening::after { animation: draw 1.8s .15s cubic-bezier(.45, .05, .35, 1) backwards; }
-    @keyframes draw { from { transform: translateX(-12rem); } }
+    @keyframes draw { from { transform: none; } }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
