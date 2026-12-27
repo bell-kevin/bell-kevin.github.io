@@ -4,7 +4,7 @@
 
 <img src="https://raw.githubusercontent.com/bell-kevin/Kevin-Bell/main/kevinBell.png" alt="Kevin" class="inline"/>
 
-Computer Scientist at the United States Department of Defense. I have a master's and a bachelor's degree in Computer Science and a certificate in Computational Data Science and Machine Learning, all from Weber State University in Ogden, Utah.
+Computer Scientist. I have a master's and a bachelor's degree in Computer Science and a certificate in Computational Data Science and Machine Learning, all from Weber State University in Ogden, Utah.
 
 I work with Go, TypeScript, Python, C, JavaScript and SQL. I care about free/libre open-source software and building useful things. I speak professional Spanish and elementary German.
 
