@@ -8,9 +8,7 @@ I have a master's and a bachelor's degree in Computer Science and a certificate 
 
 I work with Go, TypeScript, Python, C, JavaScript and SQL. I care about free/libre open-source software and building useful things. I speak professional Spanish and elementary German.
 
-kevinbell.dev
-
-https://bell-kevin.github.io/Kevin-Bell/
+https://bell-kevin.github.io/
 
 Davis County, Utah, United States of America
 
