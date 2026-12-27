@@ -1,0 +1,39 @@
+# Keeps the Projects part of index.html the same as the repositories pinned on
+# the GitHub profile. To update it right away, open the Actions tab, pick
+# "Pinned projects" and press "Run workflow".
+#
+# GitHub switches scheduled workflows off in a public repository after 60 days
+# without activity. The same page has a button that switches this one on again.
+name: Pinned projects
+
+on:
+  schedule:
+    - cron: '23 10 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/scripts/pinned.mjs', '.github/workflows/pinned.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pinned
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node .github/scripts/pinned.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Save the page if the list changed
+        run: |
+          git diff --quiet -- index.html && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update the pinned projects' -- index.html
+          git pull --rebase origin main
+          git push
