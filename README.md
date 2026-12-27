@@ -14,8 +14,6 @@ https://bell-kevin.github.io/Kevin-Bell/
 
 Davis County, Utah, United States of America
 
-<a href="https://linkedin.com/in/kev-bell" target="_blank">linkedin.com/in/kev-bell</a>
-
 <a href="https://github.com/BELL-KEVIN" target="_blank">github.com/BELL-KEVIN</a>
 
 <a href="https://bellKevin.wordpress.com" target="_blank">bellKevin.wordpress.com</a>
