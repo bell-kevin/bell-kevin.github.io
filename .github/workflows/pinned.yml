@@ -3,7 +3,9 @@
 # "Pinned projects" and press "Run workflow".
 #
 # GitHub switches scheduled workflows off in a public repository after 60 days
-# without activity. The same page has a button that switches this one on again.
+# without activity. So once 30 days pass without a commit, this one saves the
+# date of its check in .github/pinned-checked.txt, which counts as activity.
+# If it is ever off anyway, the same page has a button that switches it on again.
 name: Pinned projects
 
 on:
@@ -29,11 +31,21 @@ jobs:
       - run: node .github/scripts/pinned.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Save the page if the list changed
+      - name: Save the page if the list changed, or the date after 30 quiet days
         run: |
-          git diff --quiet -- index.html && exit 0
+          quiet=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
+          echo "Days since the last commit: $quiet"
+          if ! git diff --quiet -- index.html; then
+            message='Update the pinned projects'
+          elif [ "$quiet" -ge 30 ]; then
+            message='Check the pinned projects'
+          else
+            exit 0
+          fi
+          date -u +%F > .github/pinned-checked.txt
+          git add index.html .github/pinned-checked.txt
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update the pinned projects' -- index.html
+          git commit -m "$message"
           git pull --rebase origin main
           git push
